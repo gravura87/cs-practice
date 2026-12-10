@@ -14,3 +14,20 @@ def vector_report(values: list) -> dict:
         "every_second": arr[::2].tolist(),
         "reversed": arr[::-1].tolist(),
     }
+
+def change_vector(values: list) -> list:
+    arr = np.asarray(values, dtype=float).copy()
+    arr[2:5] = 99
+    arr[::2] = -1
+    return arr.tolist()
+
+
+def cap_above(values: list, limit: float) -> list:
+    arr = np.asarray(values, dtype=float)
+    arr[arr > limit] = limit
+    return arr.tolist()
+
+
+def celsius_to_fahrenheit(values: list) -> list:
+    arr = np.asarray(values, dtype=float)
+    return (arr * 9 / 5 + 32).tolist()
