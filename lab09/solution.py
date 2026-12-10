@@ -1,0 +1,16 @@
+import numpy as np
+
+
+def make_hours() -> list:
+    return np.arange(0, 22, 3).tolist()
+
+
+def vector_report(values: list) -> dict:
+    arr = np.asarray(values, dtype=float)
+    return {
+        "third": arr[2],
+        "last": arr[-1],
+        "middle": arr[2:6].tolist(),
+        "every_second": arr[::2].tolist(),
+        "reversed": arr[::-1].tolist(),
+    }
