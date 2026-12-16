@@ -21,3 +21,24 @@ def matrix_vector_product(matrix, vector):
     return result.tolist()
 
 
+def matrix_multiply(left, right):
+    result = np.array(left) @ np.array(right)
+    return result.tolist()
+
+
+def transpose_matrix(matrix):
+    return np.array(matrix).T.tolist()
+
+
+def solve_system(matrix, vector):
+    solution = np.linalg.solve(np.array(matrix), np.array(vector))
+    return np.round(solution, 6).tolist()
+
+
+def tensor_channel_mean(tensor):
+    return np.array(tensor).mean(axis=-1).tolist()
+
+
+def point_distance(first, second):
+    dist = np.linalg.norm(np.array(first) - np.array(second))
+    return round(float(dist), 6)
